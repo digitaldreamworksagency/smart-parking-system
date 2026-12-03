@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Parking System | Ghazi University, DG Khan</title>
+<meta name="description" content="Smart Parking System at Ghazi University , DG Khan. To provide a smart, reliable, and efficient parking solution that saves people's time and makes urban parking stress-free. Book your Slots on WhatsApp.">
+<meta name="theme-color" content="#1F6FB5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* "Light Blue" brand colour. Change here to re-theme the whole page. */
+  --blue:#1F6FB5;
+  --blue-dark:#175A94;
+  --sky:#DCEEFB;
+  --blush:#F9E8EC;
+  --gold:#C9A24D;
+  --white:#fff;
+  --text:#2E2E2E;
+  --muted:#5d6670;
+  --busy:#c0392b;
+  --radius:18px;
+  --shadow:0 8px 28px rgba(31,111,181,.13);
+  --shadow-lg:0 16px 40px rgba(31,111,181,.22);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --header-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--text);background:#fff;line-height:1.65;font-size:16px;overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--serif);color:var(--blue);line-height:1.2;margin:0}
+p{margin:0}
+a{color:inherit}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.bg-blush{background:var(--blush)}
+.skip{position:absolute;left:-999px;top:0;background:var(--blue);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+.section-head{text-align:center;max-width:620px;margin:0 auto 40px}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#a67f2c;font-weight:600;margin-bottom:8px}
+.section-head h2{font-size:clamp(1.9rem,6vw,2.7rem)}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;color:var(--gold)}
+.divider::before,.divider::after{content:"";height:1px;width:48px;background:var(--gold);opacity:.7}
+.divider svg{width:14px;height:14px;fill:var(--gold);stroke:none}
+.section-head p{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 1rem/1.2 var(--sans);padding:15px 28px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,color .2s;text-align:center;min-height:50px}
+.btn:focus-visible,.tab:focus-visible,.nav-toggle:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.bar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(31,111,181,.3)}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-outline{background:#fff;color:var(--blue);border-color:var(--blue)}
+.btn-outline:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.btn-block{width:100%}
+.btn-lg{padding:18px 30px;font-size:1.1rem;min-height:58px}
+.wa-btn{background:#1f9d55;color:#fff;box-shadow:0 10px 24px rgba(31,157,85,.32)}
+.wa-btn:hover{background:#188147;transform:translateY(-2px)}
+
+/* Header */
+header.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 18px rgba(46,46,46,.08);height:var(--header-h)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:12px}
+.brand{font-family:var(--serif);font-weight:700;color:var(--blue);text-decoration:none;font-size:1.3rem;line-height:1.1;display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none;border-radius:11px;background:linear-gradient(135deg,var(--blue),#4aa3e8);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:1.25rem}
+.nav-toggle{width:46px;height:46px;border:0;background:var(--sky);border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;flex:none}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--blue);border-radius:2px;transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav.main-nav{position:absolute;left:0;right:0;top:var(--header-h);background:#fff;box-shadow:0 14px 24px rgba(46,46,46,.12);max-height:0;overflow:hidden;transition:max-height .3s ease;visibility:hidden}
+nav.main-nav.open{max-height:360px;visibility:visible}
+nav.main-nav ul{list-style:none;margin:0;padding:10px 20px 20px;display:flex;flex-direction:column;gap:4px}
+nav.main-nav a{display:block;padding:13px 14px;text-decoration:none;font-weight:500;border-radius:12px}
+nav.main-nav a:hover{background:var(--sky);color:var(--blue)}
+nav.main-nav a.nav-cta{background:var(--blue);color:#fff;text-align:center;margin-top:6px}
+
+/* Hero with parking-lot / cars background */
+.hero{position:relative;overflow:hidden;padding:52px 0 150px;background:linear-gradient(170deg,var(--sky) 0%,#f4f9fe 55%,#fff 100%)}
+.hero .container{position:relative;z-index:2}
+.lot{position:absolute;right:-60px;top:-10px;width:560px;max-width:none;opacity:.32;z-index:0;pointer-events:none}
+.lot .car-a{color:var(--blue)}.lot .car-b{color:var(--gold)}.lot .car-c{color:#2E2E2E}.lot .car-d{color:#6fb3ea}
+.road{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:1;background:linear-gradient(#3b4654,#2b323c);border-top:4px solid #cfd8e3;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#f5d77a 0 34px,transparent 34px 68px);opacity:.9}
+.drive{position:absolute;bottom:8px;width:112px;height:auto;left:-140px;animation:drive linear infinite;will-change:transform}
+.drive.c1{color:var(--blue);animation-duration:16s}
+.drive.c2{color:var(--gold);animation-duration:22s;animation-delay:-9s;bottom:34px;width:96px}
+.drive.c3{color:#ffffff;animation-duration:19s;animation-delay:-4s;width:104px}
+@keyframes drive{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 180px))}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(201,162,77,.55);color:var(--text);padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:500;box-shadow:var(--shadow);margin-bottom:22px}
+.hero-badge .icon{color:var(--blue)}
+.hero h1{font-size:clamp(2.4rem,10vw,4.4rem);font-weight:700;max-width:12ch}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,5vw,1.9rem);color:var(--text);margin:20px 0 14px}
+.hero-sub{max-width:520px;color:var(--muted);font-size:1.02rem}
+.hero-actions{display:flex;flex-direction:column;gap:14px;margin-top:32px;max-width:340px}
+.hero-stats{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.hero-stats span{background:#fff;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:500;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:6px}
+.hero-stats .icon{color:var(--gold);width:1.1em;height:1.1em}
+
+/* Tabs / services */
+.tabs{display:flex;justify-content:center;gap:10px;max-width:760px;margin:0 auto 32px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;font:500 .95rem/1.2 var(--sans);padding:14px 24px;border-radius:14px;background:#fff;color:var(--text);border:1.5px solid rgba(31,111,181,.3);cursor:pointer;transition:all .2s;min-height:52px}
+.tab .icon{color:var(--gold)}
+.tab:hover{border-color:var(--blue);color:var(--blue)}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 8px 20px rgba(31,111,181,.28)}
+.tab[aria-selected="true"] .icon{color:#fff}
+.panel[hidden]{display:none}
+.panel{animation:panelIn .4s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.service-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:640px;margin:0 auto}
+.service{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid rgba(201,162,77,.3);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.service-ico{width:52px;height:52px;border-radius:14px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.service-ico svg{width:30px;height:30px}
+.service .info{flex:1;min-width:0}
+.service h3{font-size:1.2rem;color:var(--text);font-weight:600}
+.service p{font-size:.9rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.price{font-family:var(--serif);font-weight:700;color:var(--blue);font-size:1.2rem;white-space:nowrap;background:var(--sky);padding:6px 14px;border-radius:999px;flex:none}
+.service-cta{text-align:center;margin-top:26px}
+
+/* Dashboard */
+.dash{position:relative;background:var(--blush)}
+.dash::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(31,111,181,.13) 78px 80px),
+             linear-gradient(180deg,rgba(255,255,255,.5),transparent 30%)}
+.dash .container{position:relative}
+.dash-card{background:#fff;border-radius:24px;padding:22px 18px;box-shadow:var(--shadow-lg);border:1px solid rgba(201,162,77,.3)}
+.dash-top{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:20px}
+.dash-top .field{margin:0}
+.dash-top .field.wide{grid-column:1/-1}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:500;font-size:.92rem;margin-bottom:6px}
+.field label .opt{color:var(--muted);font-weight:400}
+.field input,.field select,.field textarea{width:100%;font:400 1rem/1.4 var(--sans);color:var(--text);background:#fff;border:1.5px solid #d3dde8;border-radius:12px;padding:14px;min-height:50px;appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231F6FB5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.field textarea{resize:vertical;min-height:92px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,111,181,.14);outline:none}
+.field input[type="date"]{min-width:0}
+.field.invalid input,.field.invalid select{border-color:#c0243f;background-color:#fff6f7}
+.err{display:none;color:#b3203a;font-size:.84rem;margin-top:6px;font-weight:500}
+.field.invalid .err{display:block}
+.bay.new{animation:bookpop 1s ease 2;border-color:var(--gold)!important}
+@keyframes bookpop{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(201,162,77,.9)}60%{transform:scale(1.1);box-shadow:0 0 0 12px rgba(201,162,77,0)}100%{transform:scale(1)}}
+.form-error,.form-ok{border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:500;margin:0 0 16px}
+.form-error{background:#fdecea;color:#9b2c20}
+.form-ok{background:#e6f6ec;color:#1d6b3f}
+.form-error[hidden],.form-ok[hidden]{display:none}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff3d6;color:#8a6a1b;border:1px solid rgba(201,162,77,.6);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:var(--sky);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--blue);line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.stat.avail b{color:#1d8a4e}
+.meter{height:12px;background:#e6edf5;border-radius:999px;overflow:hidden;margin-bottom:6px}
+.meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#4aa3e8,var(--blue));transition:width .6s ease,background .3s}
+.meter.high i{background:linear-gradient(90deg,#e8b64a,var(--busy))}
+.meter-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:20px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend .lo{background:var(--blue)}.legend .lf{border:1.5px dashed #9db4cc;background:#fff}
+.lot-grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:linear-gradient(#3b4654,#2f3742);padding:10px;border-radius:16px}
+.bay{position:relative;aspect-ratio:1/1.3;border-radius:8px;border:2px dashed rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:.72rem;font-weight:600;transition:background .3s}
+.bay .n{position:absolute;top:2px;left:5px;font-size:.62rem;opacity:.9}
+.bay .free-p{font-family:var(--serif);font-size:1.35rem;opacity:.8}
+.bay svg.car{width:58%;height:auto;margin-top:6px}
+.bay.occ{border-style:solid;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.07)}
+.bay.overdue{background:#c0392b!important;border:2px solid #ffb3aa!important;box-shadow:0 0 0 3px rgba(192,57,43,.28)}
+.bay.overdue svg.car{color:#fff!important}
+.overdue-banner{background:#fdeceb!important;border:1px solid #e7a09a!important;color:#922b21!important}
+.payment-help{background:#eef6fd;border:1px solid #c9e0f5;border-radius:12px;padding:12px 14px;font-size:.86rem;color:#284b68;margin-top:8px}
+.payment-help[hidden]{display:none}
+.overdue-text{color:#a3261b;font-weight:700}
+.bay.occ:nth-child(4n+1) svg.car{color:#4aa3e8}
+.bay.occ:nth-child(4n+2) svg.car{color:#f2f4f7}
+.bay.occ:nth-child(4n+3) svg.car{color:var(--gold)}
+.bay.occ:nth-child(4n) svg.car{color:#e46d5f}
+.lot-closed{position:absolute;inset:0;border-radius:16px;background:rgba(46,46,46,.78);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:500}
+.lot-grid.closed .lot-closed{display:flex}
+.bars-title{font-weight:600;font-size:.92rem;margin:24px 0 10px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;padding:0}
+.bar{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;background:transparent;border:0;padding:0;cursor:pointer;border-radius:4px}
+.bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:#9cc8ee;transition:height .4s}
+.bar.high i{background:#e8a29a}
+.bar[aria-pressed="true"] i{background:var(--blue)}
+.bar[aria-pressed="true"].high i{background:var(--busy)}
+.bar:hover i{filter:brightness(.92)}
+.bars-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:6px}
+.dash-cta{margin-top:24px}
+.dash-note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:12px}
+
+
+.live-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:.78rem;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;background:#eaf7ef;color:#1d7a46;border:1px solid #bfe3cc;padding:4px 12px;border-radius:999px}
+.live i{width:8px;height:8px;border-radius:50%;background:#1f9d55;animation:blink 1.6s infinite}
+.live.local{background:#fff3d6;color:#8a6a1b;border-color:rgba(201,162,77,.6)}.live.local i{background:var(--gold);animation:none}
+.live.err{background:#fdeceb;color:#a3261b;border-color:#f3c2be}.live.err i{background:var(--busy);animation:none}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hint{font-size:.78rem;color:var(--muted);margin-top:6px}
+.form-error{background:#fdeceb;color:#a3261b;border:1px solid #f3c2be;border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:500;margin-bottom:14px}
+.form-ok{background:#eaf7ef;color:#1d6b3f;border:1px solid #bfe3cc;border-radius:12px;padding:14px;font-size:.92rem;margin-top:14px}
+.form-ok[hidden],.form-error[hidden]{display:none}
+.btn[disabled]{opacity:.7;cursor:wait;transform:none}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+
+.bay.mine{border:2px solid var(--gold)!important;box-shadow:0 0 0 3px rgba(201,162,77,.55);animation:mineGlow 1.6s ease-in-out infinite}
+.bay .you{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:.58rem;background:var(--gold);color:#2E2E2E;border-radius:6px;padding:0 6px;font-weight:700;letter-spacing:.04em}
+@keyframes mineGlow{0%,100%{box-shadow:0 0 0 3px rgba(201,162,77,.55)}50%{box-shadow:0 0 0 6px rgba(201,162,77,.2)}}
+.my-banner{background:#eaf7ef;border:1px solid #bfe3cc;color:#1d6b3f;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.92rem;line-height:1.5}
+.my-banner[hidden]{display:none}
+.my-banner strong{display:block;font-size:1rem}
+.btn-cancel{background:#fff0f0;color:#a3261b;border:2px solid #d9534f}
+.btn-cancel:hover{background:#a3261b;color:#fff;transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.bay.mine{animation:none}}
+/* Why */
+.why-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.why{background:var(--sky);border-radius:var(--radius);padding:26px 22px;text-align:center}
+.why .ico{width:62px;height:62px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:var(--shadow);border:1.5px solid rgba(201,162,77,.5)}
+.why .ico .icon{width:28px;height:28px}
+.why h3{font-size:1.15rem;margin-bottom:6px}
+.why p{font-size:.92rem;color:var(--muted)}
+
+/* Booking */
+.book-card{max-width:680px;margin:0 auto;background:#fff;border-radius:24px;padding:26px 20px;box-shadow:var(--shadow-lg);border:1px solid rgba(201,162,77,.3)}
+.form-row{display:grid;grid-template-columns:1fr;gap:0}
+.confirm-note{text-align:center;font-size:.86rem;color:var(--muted);margin-top:14px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.info-card{background:#fff;border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);border:1px solid rgba(201,162,77,.25)}
+.info-card h3{font-size:1.35rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.info-card h3 .icon{color:var(--gold)}
+.info-card .muted{color:var(--muted);font-size:.92rem;margin-top:6px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(201,162,77,.5);font-size:.95rem}
+.hours li:last-child{border-bottom:0}
+.hours .closed{color:#b3203a;font-weight:600}
+.contact-actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+
+footer{background:var(--text);color:#eaf1f8;text-align:center;padding:38px 0 100px}
+footer .f-name{font-family:var(--serif);font-size:1.4rem;color:#fff;font-weight:600}
+footer p{font-size:.88rem;margin-top:8px;opacity:.85}
+
+.wa-float{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#1f9d55;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:150;text-decoration:none;transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float .icon{width:32px;height:32px}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1f9d55;animation:pulse 2.4s infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .panel,.wa-float::after{animation:none}
+  .drive{animation:none;left:12%}
+  .drive.c2{left:48%}.drive.c3{left:76%}
+}
+
+@media (min-width:600px){
+  .form-row{grid-template-columns:1fr 1fr;gap:16px}
+  .hero-actions{flex-direction:row;max-width:none}
+  .contact-actions{flex-direction:row}
+  .contact-actions .btn{flex:1}
+  .book-card{padding:38px}
+  .dash-card{padding:32px}
+  .dash-top{grid-template-columns:1fr 1fr 1fr}
+  .dash-top .field.wide{grid-column:auto}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .lot-grid{grid-template-columns:repeat(10,1fr);gap:8px;padding:14px}
+}
+@media (min-width:820px){
+  :root{--header-h:72px}
+  section{padding:96px 0}
+  .nav-toggle{display:none}
+  nav.main-nav{position:static;max-height:none;overflow:visible;visibility:visible;box-shadow:none;background:transparent}
+  nav.main-nav ul{flex-direction:row;align-items:center;padding:0;gap:6px}
+  nav.main-nav a{padding:10px 16px}
+  nav.main-nav a.nav-cta{margin:0 0 0 6px;padding:11px 22px;border-radius:999px}
+  nav.main-nav a.nav-cta:hover{background:var(--blue-dark);color:#fff}
+  .why-grid{grid-template-columns:repeat(4,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .hero{padding:110px 0 190px}
+  .lot{right:-20px;top:10px;width:760px;opacity:.4}
+  .road{height:96px}
+  .drive{width:150px;bottom:10px}
+  .drive.c2{width:128px;bottom:46px}
+  .drive.c3{width:140px}
+}
+@media (max-width:360px){
+  .brand{font-size:1.05rem}
+  .brand-mark{display:none}
+  .container{padding:0 16px}
+  .service{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="car-side" viewBox="0 0 120 48">
+      <path fill="currentColor" d="M4 34c0-6 3-9 9-10l17-4 10-11c2-2 4-3 7-3h30c4 0 7 1 9 4l9 10 12 3c6 1 9 4 9 10v4c0 2-1 3-3 3H7c-2 0-3-1-3-3z"/>
+      <path fill="#fff" fill-opacity=".85" d="M42 12l-8 9h19V10h-7c-2 0-3 1-4 2zm16-2v11h27l-7-8c-1-2-3-3-5-3z"/>
+      <circle cx="30" cy="38" r="8" fill="#2E2E2E"/><circle cx="30" cy="38" r="3" fill="#cfd8e3"/>
+      <circle cx="92" cy="38" r="8" fill="#2E2E2E"/><circle cx="92" cy="38" r="3" fill="#cfd8e3"/>
+    </symbol>
+    <symbol id="car-top" viewBox="0 0 40 76">
+      <rect x="3" y="2" width="34" height="72" rx="13" fill="currentColor"/>
+      <path d="M9 22Q20 17 31 22L29 32H11z" fill="#fff" fill-opacity=".8"/>
+      <rect x="9" y="33" width="22" height="18" rx="4" fill="#000" fill-opacity=".14"/>
+      <path d="M11 52h18l2 9Q20 66 9 61z" fill="#fff" fill-opacity=".65"/>
+      <rect x="6" y="5" width="7" height="3" rx="1.5" fill="#fff"/><rect x="27" y="5" width="7" height="3" rx="1.5" fill="#fff"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l1.8-4.2A2 2 0 018.6 5.6h6.8a2 2 0 011.8 1.2L19 11v5"/><path d="M3.5 16h17v2.5a1 1 0 01-1 1H18a1 1 0 01-1-1V17H7v1.5a1 1 0 01-1 1H4.5a1 1 0 01-1-1z"/><circle cx="7.5" cy="13.2" r=".6" fill="currentColor"/><circle cx="16.5" cy="13.2" r=".6" fill="currentColor"/><path d="M5.5 10.5h13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/></symbol>
+    <symbol id="i-phone-app" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.8 10.2l1.7 1.7 3-3.2"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 8.6c.4 2.4 2.9 4.9 5.6 5.5l1.3-1.5-2-1-.9.9c-1-.4-1.9-1.4-2.3-2.4l.9-.8-1-2z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Smart Parking System, home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>Smart Parking System</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#slots">Available Slots</a></li>
+        <li><a href="#book" class="nav-cta">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <svg class="lot" viewBox="0 0 600 300" aria-hidden="true">
+      <g stroke="#1F6FB5" stroke-width="2" stroke-dasharray="6 5" fill="none" opacity=".7">
+        <path d="M0 20h600M0 150h600M0 280h600"/>
+        <path d="M60 20v130M150 20v130M240 20v130M330 20v130M420 20v130M510 20v130M60 150v130M150 150v130M240 150v130M330 150v130M420 150v130M510 150v130"/>
+      </g>
+      <use href="#car-top" class="car-a" x="76" y="38" width="62" height="107"/>
+      <use href="#car-top" class="car-b" x="256" y="38" width="62" height="107"/>
+      <use href="#car-top" class="car-c" x="436" y="38" width="62" height="107"/>
+      <use href="#car-top" class="car-d" x="166" y="168" width="62" height="107"/>
+      <use href="#car-top" class="car-a" x="346" y="168" width="62" height="107"/>
+      <use href="#car-top" class="car-b" x="526" y="168" width="62" height="107"/>
+    </svg>
+    <div class="container">
+      <div class="hero-badge reveal"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Ghazi University, DG Khan</div>
+      <h1 class="reveal">Smart Parking System</h1>
+      <p class="tagline reveal">Park Smart, Live Smart.</p>
+      <p class="hero-sub reveal">Smart online parking slot booking services at Ghazi University, DG Khan.</p>
+      <div class="hero-actions reveal">
+        <a href="#book" class="btn btn-primary">Book Slots</a>
+        <a href="https://wa.me/923366462323?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20know%20more%20about%20the%20Smart%20Parking%20System." class="btn btn-outline js-wa" data-msg="Assalam o Alaikum! I would like to know more about the Smart Parking System." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Chat on WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats reveal">
+        <span><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg> 50 parking slots</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Mon&ndash;Fri, 7 AM&ndash;6 PM</span>
+      </div>
+    </div>
+    <div class="road" aria-hidden="true">
+      <svg class="drive c2" viewBox="0 0 120 48"><use href="#car-side"/></svg>
+      <svg class="drive c1" viewBox="0 0 120 48"><use href="#car-side"/></svg>
+      <svg class="drive c3" viewBox="0 0 120 48"><use href="#car-side"/></svg>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Services</span>
+        <h2 id="services-title">Services &amp; Prices</h2>
+        <div class="divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 9 9 1-9 3-3 9-3-9-9-3 9-1z"/></svg></div>
+        <p>Reserve your parking slot in advance and skip the search for a space.</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="Service categories" id="tabs"></div>
+        <div id="panels"></div>
+        <div class="service-cta"><a href="#book" class="btn btn-primary">Book Slots</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="slots" class="dash" aria-labelledby="slots-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Dashboard</span>
+        <h2 id="slots-title">Available Slots</h2>
+        <div class="divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 9 9 1-9 3-3 9-3-9-9-3 9-1z"/></svg></div>
+        <p>The parking area holds a maximum of 50 cars. Pick a date and time to see which slots are booked and which are free.</p>
+      </div>
+      <div class="dash-card reveal">
+        <div class="my-banner" id="myBanner" role="status" hidden></div>
+        <div class="live-row"><span class="live" id="liveChip" role="status"><i></i><b id="liveText">Connecting</b></span><span id="liveUpdated"></span></div>
+        <div class="dash-top">
+          <div class="field wide">
+            <label for="dDate">Date</label>
+            <input type="date" id="dDate">
+          </div>
+          <div class="field">
+            <label for="dTime">Time</label>
+            <select id="dTime"></select>
+          </div>
+          <div class="field" style="align-self:end">
+            <button type="button" class="btn btn-outline btn-block" id="dBook">Book this time</button>
+          </div>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat"><b id="sTotal">50</b><span>Total slots</span></div>
+          <div class="stat"><b id="sOcc">0</b><span>Booked</span></div>
+          <div class="stat avail"><b id="sFree">50</b><span>Available</span></div>
+          <div class="stat"><b id="sPct">0%</b><span>Occupancy</span></div>
+        </div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Parking occupancy" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="meterFill"></i></div>
+        <div class="meter-label"><span id="dLabel">&nbsp;</span><span id="dStatus">&nbsp;</span></div>
+
+        <p class="legend"><span><i class="lo"></i> Booked</span><span><i class="lf"></i> Free</span></p>
+        <div class="lot-grid" id="lotGrid" role="img" aria-label="Parking lot with 50 slots"></div>
+
+        <p class="bars-title">Occupancy through the day</p>
+        <div class="bars" id="bars"></div>
+        <div class="bars-axis"><span>7 AM</span><span>12 PM</span><span>6 PM</span></div>
+        <p class="dash-note" id="dNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Us</span>
+        <h2 id="why-title">Why Choose Us</h2>
+        <div class="divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 9 9 1-9 3-3 9-3-9-9-3 9-1z"/></svg></div>
+      </div>
+      <div class="why-grid">
+        <div class="why reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Save Your Time</h3><p>No more circling around looking for a space. Your slot is waiting.</p></div>
+        <div class="why reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-phone-app"/></svg></div><h3>Easy Online Booking</h3><p>Book in under a minute from your phone and send it on WhatsApp.</p></div>
+        <div class="why reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Secure Parking</h3><p>A managed parking area for your vehicle on the university campus.</p></div>
+        <div class="why reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-signal"/></svg></div><h3>Real-Time Availability</h3><p>Check free slots for any date and time before you book.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="bg-blush" aria-labelledby="book-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Reserve Your Slot</span>
+        <h2 id="book-title">Book Slots</h2>
+        <div class="divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 9 9 1-9 3-3 9-3-9-9-3 9-1z"/></svg></div>
+        <p>Fill in your details and send your request to Parking Management on WhatsApp.</p>
+      </div>
+      <form class="book-card reveal" id="bookForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" autocomplete="name" placeholder="Your full name">
+          <div class="err">Please enter your full name.</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 0300 1234567">
+          <div class="err">Please enter a valid phone number.</div>
+        </div>
+        <div class="field" id="f-car">
+          <label for="car">Car Number</label>
+          <input type="text" id="car" autocapitalize="characters" autocomplete="off" placeholder="e.g. LEA-1234">
+          <div class="hint">One booking per car for each date.</div>
+          <div class="err">Please enter your car number.</div>
+        </div>
+        <div class="field" id="f-service">
+          <label for="service">Service</label>
+          <select id="service"></select>
+          <div class="err">Please choose a service.</div>
+        </div>
+        <div class="form-row">
+          <div class="field" id="f-date">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date">
+            <div class="err" id="dateErr">Please choose a date.</div>
+          </div>
+          <div class="field" id="f-time">
+            <label for="time">Preferred Time</label>
+            <select id="time"></select>
+            <div class="err" id="timeErr">Please choose a time.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field" id="f-duration">
+            <label for="durationDays">Allowed Parking Duration</label>
+            <select id="durationDays">
+              <option value="1" selected>1 day</option><option value="2">2 days</option>
+              <option value="3">3 days</option><option value="5">5 days</option><option value="7">7 days</option>
+            </select>
+          </div>
+          <div class="field" id="f-payment">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod">
+              <option value="pay-at-counter" selected>Pay at Parking</option>
+              <option value="jazzcash">JazzCash (manual transfer)</option>
+              <option value="easypaisa">Easypaisa (manual transfer)</option>
+            </select>
+          </div>
+        </div>
+        <div class="payment-help field" id="paymentHelp" hidden>
+          <strong>Online payment instructions</strong>
+          <p>Transfer the fee to the official parking-management wallet, then enter the transaction ID. Payment stays pending until management verifies it.</p>
+          <p><strong>Merchant account:</strong> Add your official JazzCash/Easypaisa merchant number here.</p>
+        </div>
+        <div class="field" id="f-payment-ref" hidden>
+          <label for="paymentRef">Transaction ID / Reference Number</label>
+          <input type="text" id="paymentRef" placeholder="Enter payment transaction ID">
+          <div class="err">Please enter your transaction ID.</div>
+        </div>
+        <div class="field">
+          <label for="note">Note <span class="opt">(optional)</span></label>
+          <textarea id="note" placeholder="Anything we should know?"></textarea>
+        </div>
+        <p class="form-error" id="formErr" role="alert" hidden></p>
+        <button type="submit" id="submitBtn" class="btn wa-btn btn-lg btn-block">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> <span>Book on WhatsApp</span>
+        </button>
+        <div class="form-ok" id="formOk" role="status" hidden></div>
+        <p class="confirm-note">Your booking is confirmed once the Parking Management replies on WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Find Us</span>
+        <h2 id="contact-title">Contact &amp; Timings</h2>
+        <div class="divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 9 9 1-9 3-3 9-3-9-9-3 9-1z"/></svg></div>
+      </div>
+      <div class="contact-grid">
+        <div class="info-card reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Address</h3>
+          <p><strong>Smart Parking System</strong><br>Ghazi University, DG Khan</p>
+          <div class="contact-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Ghazi%20University%20DG%20Khan" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Get Directions
+            </a>
+            <a class="btn btn-primary js-wa" href="https://wa.me/923366462323?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20contact%20the%20Parking%20Management." data-msg="Assalam o Alaikum! I would like to contact the Parking Management." target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call / WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Timings</h3>
+          <ul class="hours">
+            <li><span>Monday</span><span>07:00 AM &ndash; 06:00 PM</span></li>
+            <li><span>Tuesday</span><span>07:00 AM &ndash; 06:00 PM</span></li>
+            <li><span>Wednesday</span><span>07:00 AM &ndash; 06:00 PM</span></li>
+            <li><span>Thursday</span><span>07:00 AM &ndash; 06:00 PM</span></li>
+            <li><span>Friday</span><span>07:00 AM &ndash; 06:00 PM</span></li>
+            <li><span>Saturday</span><span class="closed">Closed</span></li>
+            <li><span>Sunday</span><span class="closed">Closed</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="f-name">Smart Parking System</div>
+    <p>&copy; 2026 Smart Parking System. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="https://wa.me/923366462323?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20know%20more%20about%20the%20Smart%20Parking%20System." data-msg="Assalam o Alaikum! I would like to know more about the Smart Parking System." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+</a>
+
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* ================= SETTINGS ================= */
+  // Parking Management WhatsApp number (digits only, with country code).
+  var WA_NUMBER = '923366462323';
+  // Maximum cars per date and time.
+  var CAPACITY = 50;
+  // Shared live database (Firebase Realtime Database). Paste your database URL here, e.g.
+  //   'https://smart-parking-xxxxx-default-rtdb.firebaseio.com'
+  // Leave empty to run in "this device only" mode (bookings are NOT shared between visitors).
+  //
+  // Database rules to publish (Realtime Database > Rules). They let visitors read the slot
+  // map and add a booking, but never edit or delete anyone else's booking:
+  //   {
+  //     "rules": {
+  //       "sps": {
+  //         "slots": { "$date": { ".read": true,
+  //           "$time": { "$slot": { ".write": "!data.exists() && newData.val() === true" } } } },
+  //         "cars": { "$date": { "$car": { ".read": true,
+  //           ".write": "!data.exists() && newData.val() === true" } } }
+  //       }
+  //     }
+  //   }
+  var FIREBASE_URL = '';
+  var POLL_MS = 5000;
+  /* ============================================ */
+
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var REMOTE = !!FIREBASE_URL;
+  var BASE = FIREBASE_URL.replace(/\/+$/, '');
+
+  function rs(n) { return 'Rs ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function svgIcon(id) { return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function waUrl(msg) {
+    return 'https://wa.me/' + (WA_NUMBER || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+  }
+
+  document.querySelectorAll('.js-wa').forEach(function (a) { a.href = waUrl(a.getAttribute('data-msg')); });
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 820) setMenu(false); });
+
+  /* ---------- Services tabs ---------- */
+  var SERVICES = [
+    { id: 'slot', label: 'Available Slot', items: [
+      ['Available Slot', 'Reserve one of our 50 parking slots at Ghazi University in advance.', 100]
+    ]}
+  ];
+  var tabsEl = document.getElementById('tabs');
+  var panelsEl = document.getElementById('panels');
+  SERVICES.forEach(function (c, i) {
+    var tab = document.createElement('button');
+    tab.type = 'button'; tab.className = 'tab'; tab.id = 'tab-' + c.id;
+    tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', 'panel-' + c.id);
+    tab.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    tab.tabIndex = i === 0 ? 0 : -1;
+    tab.innerHTML = svgIcon('i-car') + '<span>' + c.label + '</span>';
+    tabsEl.appendChild(tab);
+    var panel = document.createElement('div');
+    panel.className = 'panel'; panel.id = 'panel-' + c.id;
+    panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', 'tab-' + c.id);
+    panel.hidden = i !== 0;
+    panel.innerHTML = '<div class="service-grid">' + c.items.map(function (it) {
+      return '<div class="service"><span class="service-ico"><svg aria-hidden="true" viewBox="0 0 40 76" style="height:30px;width:auto"><use href="#car-top"/></svg></span>' +
+        '<div class="info"><h3>' + it[0] + '</h3><p>' + it[1] + '</p></div><span class="price">' + rs(it[2]) + '</span></div>';
+    }).join('') + '</div>';
+    panelsEl.appendChild(panel);
+  });
+  function activateTab(tab) {
+    tabsEl.querySelectorAll('.tab').forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabsEl.addEventListener('click', function (e) { var t = e.target.closest('.tab'); if (t) activateTab(t); });
+  tabsEl.addEventListener('keydown', function (e) {
+    var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll('.tab'));
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var n = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
+    if (n) { e.preventDefault(); n.focus(); activateTab(n); }
+  });
+
+  /* ---------- Date / time helpers ---------- */
+  function fmtTime(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return (h % 12 === 0 ? 12 : h % 12) + ':' + (m === 0 ? '00' : m) + ' ' + (h >= 12 ? 'PM' : 'AM');
+  }
+  var SLOTS = [];
+  for (var t = 7 * 60; t <= 18 * 60; t += 30) SLOTS.push({ mins: t, label: fmtTime(t) });
+  function dateStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function parseDate(s) {
+    var p = (s || '').split('-'); if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function isWeekend(d) { return d.getDay() === 0 || d.getDay() === 6; }
+  function longDate(d) { return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function nowMins() { var n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+  function slotByLabel(label) { for (var i = 0; i < SLOTS.length; i++) if (SLOTS[i].label === label) return SLOTS[i]; return null; }
+
+  // Short non-reversible-looking key for a car number (so plates are not stored as plain text).
+  function carKey(plate) {
+    var s = plate.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 'c' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+
+  /* ---------- Storage: shared (Firebase REST) or this device only ---------- */
+  // Data shape for a date: { minutes: { slotNumber: true } }
+  function normalize(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach(function (tk) {
+      var mins = parseInt(tk.replace(/\D/g, ''), 10);
+      var inner = raw[tk] || {}, set = {};
+      Object.keys(inner).forEach(function (sk) {
+        var n = parseInt(sk.replace(/\D/g, ''), 10);
+        if (inner[sk] && n >= 1 && n <= CAPACITY) set[n] = true;
+      });
+      out[mins] = set;
+    });
+    return out;
+  }
+  function rpath(p) { return BASE + '/sps/' + p + '.json'; }
+  function rget(p) {
+    return fetch(rpath(p), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('read ' + r.status);
+      return r.json();
+    });
+  }
+  function rclaim(p) {
+    return fetch(rpath(p), { method: 'PUT', body: 'true' }).then(function (r) {
+      if (r.ok) return true;
+      if (r.status === 401 || r.status === 403) return false; // already taken (rules refuse overwrite)
+      throw new Error('write ' + r.status);
+    });
+  }
+  var LOCAL_KEY = 'sps_local_v2';
+  function lload() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || { slots: {}, cars: {} }; } catch (_) { return { slots: {}, cars: {} }; } }
+  function lsave(d) { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(d)); } catch (_) {} }
+
+  function rrelease(p) {
+    return fetch(rpath(p), { method: 'DELETE' }).then(function (r) {
+      if (!r.ok) throw new Error('delete ' + r.status);
+      return true;
+    });
+  }
+  var store = REMOTE ? {
+    load: function (date) { return rget('slots/' + date).then(normalize); },
+    hasCar: function (date, ck) { return rget('cars/' + date + '/' + ck).then(function (v) { return v === true; }); },
+    claimSlot: function (date, mins, n) { return rclaim('slots/' + date + '/t' + mins + '/s' + pad(n)); },
+    claimCar: function (date, ck) { return rclaim('cars/' + date + '/' + ck); },
+    releaseSlot: function (date, mins, n) { return rrelease('slots/' + date + '/t' + mins + '/s' + pad(n)); },
+    releaseCar: function (date, ck) { return rrelease('cars/' + date + '/' + ck); }
+  } : {
+    load: function (date) {
+      var d = lload(), raw = d.slots[date] || {}, out = {};
+      Object.keys(raw).forEach(function (k) { out[k] = raw[k]; });
+      return Promise.resolve(out);
+    },
+    hasCar: function (date, ck) { var d = lload(); return Promise.resolve(!!(d.cars[date] && d.cars[date][ck])); },
+    claimSlot: function (date, mins, n) {
+      var d = lload(); d.slots[date] = d.slots[date] || {}; d.slots[date][mins] = d.slots[date][mins] || {};
+      if (d.slots[date][mins][n]) return Promise.resolve(false);
+      d.slots[date][mins][n] = true; lsave(d); return Promise.resolve(true);
+    },
+    claimCar: function (date, ck) {
+      var d = lload(); d.cars[date] = d.cars[date] || {};
+      if (d.cars[date][ck]) return Promise.resolve(false);
+      d.cars[date][ck] = true; lsave(d); return Promise.resolve(true);
+    },
+    releaseSlot: function (date, mins, n) {
+      var d = lload();
+      if (d.slots[date] && d.slots[date][mins]) {
+        delete d.slots[date][mins][n];
+        if (!Object.keys(d.slots[date][mins]).length) delete d.slots[date][mins];
+        if (!Object.keys(d.slots[date]).length) delete d.slots[date];
+        lsave(d);
+      }
+      return Promise.resolve(true);
+    },
+    releaseCar: function (date, ck) {
+      var d = lload();
+      if (d.cars[date]) { delete d.cars[date][ck]; if (!Object.keys(d.cars[date]).length) delete d.cars[date]; lsave(d); }
+      return Promise.resolve(true);
+    }
+  };
+
+  var MINE_KEY = 'sps_mine_v1';
+  function loadMine() { try { return JSON.parse(localStorage.getItem(MINE_KEY)) || []; } catch (_) { return []; } }
+  function saveMine(b) { try { var a = loadMine(); a.push(b); localStorage.setItem(MINE_KEY, JSON.stringify(a.slice(-20))); } catch (_) {} }
+  function bookingStart(b) {
+    if (b.startAt) return new Date(b.startAt);
+    var d = parseDate(b.date);
+    if (!d) return new Date(NaN);
+    d.setMinutes(b.mins || 0);
+    return d;
+  }
+  function isOverdue(b) {
+    if (!b || b.removedAt) return false;
+    var start = bookingStart(b), days = Math.max(1, Number(b.durationDays) || 1);
+    return !isNaN(start.getTime()) && Date.now() > start.getTime() + days * 86400000;
+  }
+  function overdueDays(b) {
+    var start = bookingStart(b), days = Math.max(1, Number(b.durationDays) || 1);
+    return Math.max(1, Math.ceil((Date.now() - (start.getTime() + days * 86400000)) / 86400000));
+  }
+  function mineAt(date, mins) {
+    var m = {};
+    loadMine().forEach(function (b) { if (!b.removedAt && b.date === date && b.mins === mins) m[b.n] = b.car; });
+    return m;
+  }
+  function myBookingAt(date, mins, slotNo) {
+    return loadMine().filter(function (b) {
+      return !b.removedAt && b.date === date && b.mins === mins && Number(b.n) === Number(slotNo);
+    }).slice(-1)[0] || null;
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function bookingMessage(b) {
+    var d = parseDate(b.date), c = countAt(b.date, b.mins);
+    return 'Assalam o Alaikum! I would like to book an Slot at Ghazi University DG Khan.\n' +
+      'Name: ' + (b.name || '') + '\n' +
+      'Phone: ' + (b.phone || '') + '\n' +
+      'Car Number: ' + b.car + '\n' +
+      'Date: ' + longDate(d) + '\n' +
+      'Time: ' + fmtTime(b.mins) + '\n' +
+      'Slot Number: ' + pad(b.n) + '\n' +
+      'Allowed Parking Duration: ' + (b.durationDays || 1) + ' day(s)\n' +
+      'Payment Method: ' + (b.paymentMethod || 'Pay at Parking') + '\n' +
+      'Payment Status: ' + (b.paymentStatus || 'Pending') + '\n' +
+      'Transaction Reference: ' + (b.paymentRef || 'Not provided') + '\n' +
+      'Dashboard Status: Slot ' + pad(b.n) + ' booked, ' + c + ' of ' + CAPACITY + ' slots booked at this time\n' +
+      'Note: ' + (b.note || 'None');
+  }
+  function renderBanner() {
+    var el = document.getElementById('myBanner');
+    var a = loadMine().filter(function (b) { return !b.removedAt; });
+    if (!a.length) { el.hidden = true; return; }
+    var b = a[a.length - 1], d = parseDate(b.date), overdue = isOverdue(b);
+    el.classList.toggle('overdue-banner', overdue);
+    var status = overdue
+      ? '<br><span class="overdue-text">OVERDUE: Your car exceeded the allowed parking duration by ' + overdueDays(b) + ' day(s). Please contact parking management.</span>'
+      : '';
+    el.innerHTML = '<strong>' + (overdue ? 'Overdue Parking Alert!' : 'Your slot is booked: Slot ' + pad(b.n)) + '</strong>' +
+      longDate(d) + ' at ' + fmtTime(b.mins) + '<br>' +
+      (b.name ? esc(b.name) + ' &middot; ' + esc(b.phone) + ' &middot; ' : '') + 'Car ' + esc(b.car) +
+      '<br>Allowed duration: ' + (b.durationDays || 1) + ' day(s)' +
+      '<br>Payment: ' + esc(b.paymentStatus || 'Pending') + ' (' + esc(b.paymentMethod || 'Pay at Parking') + ')' +
+      status +
+      '<br><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn btn-outline" id="resendBtn" style="min-height:42px;padding:8px 18px;font-size:.9rem">Send my details on WhatsApp</button>' +
+      '<button type="button" class="btn btn-cancel" id="cancelBookingBtn" style="min-height:42px;padding:8px 18px;font-size:.9rem">Cancel Reservation</button></div>';
+    el.hidden = false;
+  }
+
+  var cache = {};      // date -> data
+  var lastOk = 0, failing = false;
+  function bookedAt(date, mins) { var d = cache[date]; return (d && d[mins]) || {}; }
+  function countAt(date, mins) { return Object.keys(bookedAt(date, mins)).length; }
+
+  var liveChip = document.getElementById('liveChip');
+  var liveText = document.getElementById('liveText');
+  var liveUpdated = document.getElementById('liveUpdated');
+  function setLive() {
+    if (!REMOTE) {
+      liveChip.className = 'live local'; liveText.textContent = 'This device only';
+      liveUpdated.textContent = 'Shared database not connected';
+    } else if (failing) {
+      liveChip.className = 'live err'; liveText.textContent = 'Offline, retrying';
+      liveUpdated.textContent = '';
+    } else {
+      liveChip.className = 'live'; liveText.textContent = 'Live';
+      liveUpdated.textContent = lastOk ? 'Updated ' + new Date(lastOk).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Loading';
+    }
+  }
+  setLive();
+
+  function refresh(date) {
+    if (!date) return Promise.resolve();
+    return store.load(date).then(function (data) {
+      cache[date] = data; lastOk = Date.now(); failing = false; setLive();
+    }).catch(function () { failing = true; setLive(); });
+  }
+
+  document.getElementById('dNote').textContent = REMOTE
+    ? 'A slot is held as soon as a booking is sent, and this page refreshes every few seconds. Final confirmation comes from Parking Management on WhatsApp.'
+    : 'Demo mode: bookings, payment references and overdue alerts are stored on this device only. Connect a shared database and server-side payment gateway before using this for real customers.';
+
+  /* ---------- Dashboard ---------- */
+  var dDate = document.getElementById('dDate');
+  var dTime = document.getElementById('dTime');
+  var lotGrid = document.getElementById('lotGrid');
+  var barsEl = document.getElementById('bars');
+  var meter = document.getElementById('meter');
+  var dashSig = '';
+
+  dTime.innerHTML = SLOTS.map(function (s) { return '<option value="' + s.label + '">' + s.label + '</option>'; }).join('');
+  dDate.min = todayStr();
+  (function initDash() {
+    var d = new Date(), n = nowMins(), idx = 0;
+    if (!isWeekend(d) && n < 18 * 60) {
+      idx = SLOTS.findIndex(function (s) { return s.mins > n; });
+      if (idx < 0) idx = 0;
+      if (idx === 0 && n >= 7 * 60) d.setDate(d.getDate() + 1);
+    } else { d.setDate(d.getDate() + 1); }
+    while (isWeekend(d)) d.setDate(d.getDate() + 1);
+    dDate.value = dateStr(d);
+    dTime.value = SLOTS[idx].label;
+  })();
+
+  function renderDash(force) {
+    var date = dDate.value, d = parseDate(date);
+    var slot = slotByLabel(dTime.value) || SLOTS[0];
+    var closed = !d || isWeekend(d);
+    var mine = closed ? {} : mineAt(date, slot.mins);
+    var sig = date + '|' + slot.mins + '|' + JSON.stringify(cache[date] || {}) + JSON.stringify(mine);
+    if (!force && sig === dashSig) return;
+    dashSig = sig;
+    lotGrid.classList.toggle('closed', closed);
+    var taken = closed ? {} : bookedAt(date, slot.mins);
+    var html = '';
+    for (var i = 1; i <= CAPACITY; i++) {
+      var occ = !!taken[i];
+      var me = occ && mine[i];
+      var myRec = me ? myBookingAt(date, slot.mins, i) : null;
+      var overdue = isOverdue(myRec);
+      html += '<div class="bay' + (occ ? ' occ' : '') + (me ? ' mine' : '') + (overdue ? ' overdue' : '') + '"><span class="n">' + pad(i) + '</span>' +
+        (occ ? '<svg class="car" viewBox="0 0 40 76" aria-hidden="true"><use href="#car-top"/></svg>' : '<span class="free-p">P</span>') +
+        (me ? '<span class="you">You</span>' : '') + '</div>';
+    }
+    html += '<div class="lot-closed">The parking is closed on Saturday and Sunday. Please choose a weekday.</div>';
+    lotGrid.innerHTML = html;
+
+    var occN = closed ? 0 : countAt(date, slot.mins);
+    var freeN = CAPACITY - occN;
+    var pct = closed ? 0 : Math.round(occN / CAPACITY * 100);
+    document.getElementById('sOcc').textContent = closed ? '-' : occN;
+    document.getElementById('sFree').textContent = closed ? '-' : freeN;
+    document.getElementById('sPct').textContent = closed ? '-' : pct + '%';
+    document.getElementById('meterFill').style.width = pct + '%';
+    meter.classList.toggle('high', pct >= 85);
+    meter.setAttribute('aria-valuenow', occN);
+    document.getElementById('dLabel').textContent = d ? longDate(d) + ', ' + slot.label : '';
+    document.getElementById('dStatus').textContent = closed ? 'Closed' : (freeN === 0 ? 'Full' : freeN + ' of ' + CAPACITY + ' free');
+
+    var b = '';
+    SLOTS.forEach(function (s) {
+      var o = closed ? 0 : countAt(date, s.mins);
+      var h = Math.max(4, Math.round(o / CAPACITY * 100));
+      b += '<button type="button" class="bar' + (o >= CAPACITY * 0.85 ? ' high' : '') + '" data-time="' + s.label + '" aria-pressed="' + (s.label === slot.label) + '" aria-label="' + s.label + ': ' + (CAPACITY - o) + ' free" title="' + s.label + ' - ' + (CAPACITY - o) + ' free"><i style="height:' + h + '%"></i></button>';
+    });
+    barsEl.innerHTML = b;
+  }
+  function loadDash() {
+    var date = dDate.value;
+    var d = parseDate(date);
+    renderDash(true);
+    if (d && !isWeekend(d)) refresh(date).then(function () { renderDash(); });
+  }
+  dDate.addEventListener('change', function () { if (dDate.value && dDate.value < todayStr()) dDate.value = todayStr(); loadDash(); });
+  dTime.addEventListener('change', function () { renderDash(true); });
+  barsEl.addEventListener('click', function (e) {
+    var bt = e.target.closest('.bar'); if (!bt) return;
+    dTime.value = bt.getAttribute('data-time'); renderDash(true);
+  });
+
+  /* ---------- Booking form ---------- */
+  var form = document.getElementById('bookForm');
+  var fName = document.getElementById('name'), fPhone = document.getElementById('phone'), fCar = document.getElementById('car');
+  var fService = document.getElementById('service'), fDate = document.getElementById('date'), fTime = document.getElementById('time'), fNote = document.getElementById('note');
+  var fDuration = document.getElementById('durationDays'), fPayment = document.getElementById('paymentMethod');
+  var fPaymentRef = document.getElementById('paymentRef'), paymentHelp = document.getElementById('paymentHelp');
+  var paymentRefWrap = document.getElementById('f-payment-ref');
+  var formErr = document.getElementById('formErr'), formOk = document.getElementById('formOk'), submitBtn = document.getElementById('submitBtn');
+
+  var SERVICE_LABEL = 'Available Slot - ' + rs(100);
+  fService.innerHTML = '<option value="">Select a service</option><option value="' + SERVICE_LABEL + '" selected>' + SERVICE_LABEL + '</option>';
+  fDate.min = todayStr();
+  function updatePaymentFields() {
+    var online = fPayment.value === 'jazzcash' || fPayment.value === 'easypaisa';
+    paymentHelp.hidden = !online;
+    paymentRefWrap.hidden = !online;
+  }
+  fPayment.addEventListener('change', updatePaymentFields);
+  updatePaymentFields();
+
+  var timeSig = '';
+  function buildTimes(force) {
+    var d = parseDate(fDate.value);
+    var isToday = fDate.value === todayStr();
+    var n = nowMins();
+    var flags = SLOTS.map(function (s) {
+      var past = isToday && s.mins <= n;
+      var full = d && !isWeekend(d) && countAt(fDate.value, s.mins) >= CAPACITY;
+      return past ? 'p' : (full ? 'f' : 'o');
+    });
+    var sig = fDate.value + '|' + flags.join('');
+    if (!force && sig === timeSig) return;
+    timeSig = sig;
+    var prev = fTime.value;
+    var h = '<option value="">Select a time</option>';
+    SLOTS.forEach(function (s, i) {
+      var f = flags[i];
+      h += '<option value="' + s.label + '"' + (f !== 'o' ? ' disabled' : '') + '>' + s.label + (f === 'p' ? ' (passed)' : f === 'f' ? ' (full)' : '') + '</option>';
+    });
+    fTime.innerHTML = h;
+    var ok = Array.prototype.some.call(fTime.options, function (o) { return o.value === prev && !o.disabled; });
+    fTime.value = ok ? prev : '';
+  }
+  buildTimes(true);
+
+  function setInvalid(id, bad, msg) {
+    var f = document.getElementById(id);
+    f.classList.toggle('invalid', !!bad);
+    if (msg) f.querySelector('.err').textContent = msg;
+  }
+  function checkDate() {
+    var d = parseDate(fDate.value);
+    if (!fDate.value || !d) { setInvalid('f-date', true, 'Please choose a date.'); return false; }
+    if (fDate.value < todayStr()) { setInvalid('f-date', true, 'Please choose today or a future date.'); return false; }
+    if (isWeekend(d)) { setInvalid('f-date', true, 'Sorry, the Parking Management is closed on Saturday and Sunday. Please choose a weekday.'); return false; }
+    setInvalid('f-date', false); return true;
+  }
+  fDate.addEventListener('change', function () {
+    formOk.hidden = true;
+    buildTimes();
+    if (fDate.value && checkDate()) refresh(fDate.value).then(function () { buildTimes(); });
+  });
+  fName.addEventListener('input', function () { if (fName.value.trim()) setInvalid('f-name', false); });
+  fPhone.addEventListener('input', function () { if (fPhone.value.replace(/\D/g, '').length >= 10) setInvalid('f-phone', false); });
+  fCar.addEventListener('input', function () { if (fCar.value.trim()) setInvalid('f-car', false); });
+  fService.addEventListener('change', function () { if (fService.value) setInvalid('f-service', false); });
+  fTime.addEventListener('change', function () { if (fTime.value) setInvalid('f-time', false); });
+  fPaymentRef.addEventListener('input', function () { if (fPaymentRef.value.trim().length >= 5) setInvalid('f-payment-ref', false); });
+
+  function validate() {
+    var ok = true, first = null;
+    function mark(cond, id, el) { setInvalid(id, !cond); if (!cond) { ok = false; if (!first) first = el; } }
+    mark(fName.value.trim().length > 1, 'f-name', fName);
+    mark(fPhone.value.replace(/\D/g, '').length >= 10, 'f-phone', fPhone);
+    mark(fCar.value.replace(/[^A-Za-z0-9]/g, '').length >= 3, 'f-car', fCar);
+    mark(!!fService.value, 'f-service', fService);
+    var dOk = checkDate(); if (!dOk) { ok = false; if (!first) first = fDate; }
+    mark(!!fTime.value, 'f-time', fTime);
+    if (fPayment.value !== 'pay-at-counter') mark(fPaymentRef.value.trim().length >= 5, 'f-payment-ref', fPaymentRef);
+    if (first) first.focus();
+    return ok;
+  }
+
+  var busy = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    formErr.hidden = true; formOk.hidden = true;
+    if (!validate()) return;
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().catch(function () {});
+    }
+
+    var date = fDate.value, d = parseDate(date), slot = slotByLabel(fTime.value), ck = carKey(fCar.value);
+    var car = fCar.value.trim().toUpperCase();
+    var w = window.open('about:blank', '_blank'); // opened now so mobile browsers do not block it later
+    function fail(el, id, msg) { setInvalid(id, true, msg); if (el) el.focus(); var x = new Error('handled'); x.handled = true; throw x; }
+
+    busy = true; submitBtn.disabled = true;
+    var label = submitBtn.innerHTML;
+    submitBtn.innerHTML = 'Checking slots...';
+
+    store.hasCar(date, ck).then(function (has) {
+      if (has) fail(fCar, 'f-car', 'This car number is already booked for ' + longDate(d) + '.');
+      return store.load(date);
+    }).then(function (data) {
+      cache[date] = data;
+      var taken = data[slot.mins] || {}, free = [];
+      for (var n = 1; n <= CAPACITY; n++) if (!taken[n]) free.push(n);
+      function full() { buildTimes(true); renderDash(); fail(fTime, 'f-time', 'This time is full (50 of 50 slots). Please choose another time.'); }
+      if (!free.length) full();
+      function claimFrom(i) {
+        if (i >= free.length) return Promise.resolve(0);
+        return store.claimSlot(date, slot.mins, free[i]).then(function (ok) { return ok ? free[i] : claimFrom(i + 1); });
+      }
+      return claimFrom(0).then(function (n) { if (!n) full(); return n; });
+    }).then(function (n) {
+      return store.claimCar(date, ck).then(function (ok) {
+        if (!ok) fail(fCar, 'f-car', 'This car number is already booked for ' + longDate(d) + '.');
+        return refresh(date).then(function () { return n; });
+      });
+    }).then(function (n) {
+      var startAt = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(slot.mins / 60), slot.mins % 60).getTime();
+      var onlinePayment = fPayment.value !== 'pay-at-counter';
+      var rec = {
+        date: date, mins: slot.mins, n: n, car: car,
+        name: fName.value.trim(), phone: fPhone.value.trim(), note: fNote.value.trim(),
+        startAt: startAt, durationDays: Number(fDuration.value) || 1,
+        paymentMethod: fPayment.value,
+        paymentRef: onlinePayment ? fPaymentRef.value.trim() : '',
+        paymentStatus: onlinePayment ? 'Pending Verification' : 'Pay at Parking'
+      };
+      var url = waUrl(bookingMessage(rec));
+      if (w) { try { w.opener = null; } catch (_) {} w.location.href = url; } else { window.location.href = url; }
+      formOk.innerHTML = '<strong>Slot ' + pad(n) + ' is held for you</strong> on ' + longDate(d) + ' at ' + fTime.value + '. Payment status: ' + esc(rec.paymentStatus) + '. Send the WhatsApp message to get it confirmed. If WhatsApp did not open, <a href="' + url + '" target="_blank" rel="noopener">tap here</a>.';
+      formOk.hidden = false;
+      saveMine(rec);
+      dDate.value = date; dTime.value = fTime.value;
+      return refresh(date).then(function () {
+        renderDash(true); buildTimes(true); renderBanner();
+        setTimeout(function () { document.getElementById('slots').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+      });
+    }).catch(function (err) {
+      if (w) { try { w.close(); } catch (_) {} }
+      if (!err || !err.handled) {
+        formErr.textContent = 'Could not reach the booking server. Please check your internet connection and try again.';
+        formErr.hidden = false;
+      }
+    }).then(function () {
+      busy = false; submitBtn.disabled = false; submitBtn.innerHTML = label;
+    });
+  });
+
+  // Dashboard -> booking form
+  document.getElementById('dBook').addEventListener('click', function () {
+    var d = parseDate(dDate.value);
+    if (d && !isWeekend(d)) { fDate.value = dDate.value; buildTimes(true); setInvalid('f-date', false); }
+    var s = slotByLabel(dTime.value);
+    if (s) {
+      var opt = Array.prototype.filter.call(fTime.options, function (o) { return o.value === s.label && !o.disabled; })[0];
+      if (opt) { fTime.value = s.label; setInvalid('f-time', false); }
+    }
+    document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------- Live updates ---------- */
+  var notifiedOverdue = {};
+  function checkOverdueAlerts() {
+    loadMine().filter(isOverdue).forEach(function (b) {
+      var key = b.date + '-' + b.mins + '-' + b.n;
+      if (notifiedOverdue[key]) return;
+      notifiedOverdue[key] = true;
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Overdue Parking Alert', {
+          body: 'Car ' + b.car + ' exceeded its allowed parking duration. Please contact parking management.'
+        });
+      }
+    });
+    renderBanner();
+    renderDash(true);
+  }
+  function poll() {
+    if (document.visibilityState === 'hidden') return;
+    checkOverdueAlerts();
+    var dates = {};
+    var d1 = parseDate(dDate.value), d2 = parseDate(fDate.value);
+    if (d1 && !isWeekend(d1)) dates[dDate.value] = 1;
+    if (d2 && !isWeekend(d2) && fDate.value >= todayStr()) dates[fDate.value] = 1;
+    Promise.all(Object.keys(dates).map(refresh)).then(function () {
+      renderDash(); if (!busy) buildTimes();
+    });
+  }
+  document.getElementById('myBanner').addEventListener('click', function (e) {
+    var active = loadMine().filter(function (b) { return !b.removedAt; });
+    if (!active.length) return;
+    var b = active[active.length - 1];
+    if (e.target.closest('#resendBtn')) {
+      var w = window.open('about:blank', '_blank');
+      refresh(b.date).then(function () {
+        var url = waUrl(bookingMessage(b));
+        if (w) { try { w.opener = null; } catch (_) {} w.location.href = url; } else { window.location.href = url; }
+      });
+      return;
+    }
+    if (!e.target.closest('#cancelBookingBtn')) return;
+    var ok = window.confirm('Are you sure you want to cancel your reservation for Slot ' + pad(b.n) + '? This will release the slot.');
+    if (!ok) return;
+    var cancelBtn = document.getElementById('cancelBookingBtn');
+    if (cancelBtn) { cancelBtn.disabled = true; cancelBtn.textContent = 'Cancelling...'; }
+    var ck = carKey(b.car);
+    store.releaseSlot(b.date, b.mins, b.n).then(function () {
+      return store.releaseCar(b.date, ck);
+    }).then(function () {
+      var all = loadMine();
+      for (var i = all.length - 1; i >= 0; i--) {
+        if (!all[i].removedAt && all[i].date === b.date && all[i].mins === b.mins && Number(all[i].n) === Number(b.n)) {
+          all[i].removedAt = Date.now();
+          break;
+        }
+      }
+      try { localStorage.setItem(MINE_KEY, JSON.stringify(all)); } catch (_) {}
+      return refresh(b.date);
+    }).then(function () {
+      renderBanner(); renderDash(true); buildTimes(true);
+      formOk.textContent = 'Your reservation has been cancelled and the parking slot has been released.';
+      formOk.hidden = false;
+    }).catch(function () {
+      if (cancelBtn) { cancelBtn.disabled = false; cancelBtn.textContent = 'Cancel Reservation'; }
+      window.alert('Cancellation could not be completed. Please contact Parking Management. If Firebase is connected, its database rules must allow this cancellation.');
+    });
+  });
+  renderBanner();
+  checkOverdueAlerts();
+  loadDash();
+  if (fDate.value) refresh(fDate.value).then(function () { buildTimes(); });
+  setInterval(poll, POLL_MS);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') poll(); });
+
+  /* ---------- Fade-in on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else { reveals.forEach(function (el) { el.classList.add('visible'); }); }
+})();
+</script>
+</body>
+</html>
